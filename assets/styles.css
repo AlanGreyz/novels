@@ -5,13 +5,13 @@ html,body{
 body{
     min-height: 100vh;
     min-width: 100vw;
-    background: linear-gradient(-25deg, #0B0F14, #020950, #0a4179, #020950, #0B0F14);
+    background: #676765;
 }
 
 .card>img{
     height: 60%;
     width: 60%;
-    border-radius: 0;
+    /* border-radius: 0; */
 }
 .row{
     margin: 5em;
@@ -23,6 +23,10 @@ body{
 
 nav{
     background-color: #E6EDF3;
+    max-width: fit-content;
+    margin-left: 39%;
+    margin-top: 1%;
+    border-radius: 25px;
 }
 
 .btn.disabled{
@@ -37,26 +41,52 @@ nav{
     color: #0B0F14;
 }
 
-
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+}
 
 .card{
     background: linear-gradient(-25deg,  #9002fc,#0B0F14);
     color: #E6EDF3;
     border-radius: 12px;
-    box-shadow: 4px 4px 10px #945cbe;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    perspective: 1000px;
+    width: 15rem;
+    height: 30rem;
     align-items: center;
+    
+}
+.card:hover .card-inner{
+    transform: rotateY(180deg);
 }
 
-.card:hover{
-    transform: scale(1.05);
-    box-shadow: 10px 10px 25px #945cbe;
+.card-front,
+.card-back {
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    position: absolute;
+    
 }
-
+.card-back{
+    transform: rotateY(180deg);
+}
 .chango-regular {
   font-family: "Chango", sans-serif;
   font-weight: 400;
   font-style: normal;
+}
+
+
+/* stories */
+.story{
+    height: max-content;
 }
 
 
